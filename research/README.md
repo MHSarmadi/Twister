@@ -8,21 +8,21 @@ code; it uses the generated constants in `internal/schedule_tables.go`.
 
 Lanes are the points of `GF(5)^2`, with the existing mapping
 
-\[
+$$
 (x,y)=(i\bmod 5,\lfloor i/5\rfloor),\quad 0\le i<25.
-\]
+$$
 
 The eight directions, in execution order, are
 
-\[
+$$
 (0,3,2,1,\infty,3,2,4).
-\]
+$$
 
 For finite slope \(m\), a group is the line
 
-\[
+$$
 G_{m,t}=\{(x,y):y=mx+t\pmod 5\},
-\]
+$$
 
 and for the vertical direction it is \(x=t\). Every layer's five groups
 partition the 25 lanes. Every four consecutive directions are distinct,
@@ -41,9 +41,9 @@ round 3: 0x0d = (3,2)
 
 They lie on the fixed bridge line `Gamma2 group 1`, namely
 
-\[
+$$
 y-2x=1\pmod 5.
-\]
+$$
 
 The fifth point on that line is `0x18`; it is left unused in the four-round
 schedule. The anchor changes each outer round, while the `Gamma2` bridge group
@@ -53,20 +53,20 @@ rounds, so the final round's `+1` source references round zero.
 For a layer \(A\), the source groups are the groups in its actual next-next
 and next-next-next layers, \(C\) and \(D\):
 
-\[
+$$
 S_A^{(r)}=G_C^{(r_C)}\cup G_D^{(r_D)}.
-\]
+$$
 
 The source round indices are advanced when the layer chain crosses the
 `Lambda2 -> Xi1` boundary. This directly encodes the transition assignments:
 
-\[
+$$
 \begin{aligned}
 S_{\Sigma_2}^{(r)}&=G_{\Lambda_2}^{(r)}\cup G_{\Xi_1}^{(r+1)},\\
 S_{\Gamma_1}^{(r)}&=G_{\Xi_1}^{(r+1)}\cup G_{\Sigma_1}^{(r+1)},\\
 S_{\Lambda_2}^{(r)}&=G_{\Sigma_1}^{(r+1)}\cup G_{\Gamma_2}^{(r+1)}.
 \end{aligned}
-\]
+$$
 
 All round superscripts wrap modulo four.
 
@@ -148,17 +148,17 @@ qrConstantB = 0x205361726d616469
 The pre-mix operates in the ring \(\mathbb Z/2^{64}\mathbb Z\), not in the
 finite field \(GF(2^{64})\):
 
-\[
+$$
 y_i=2\sum_jx_j-x_i\pmod{2^{64}}.
-\]
+$$
 
 Summing the five outputs gives \(\sum_i y_i=9\sum_i x_i\), so inversion needs
 the multiplicative inverse of nine modulo \(2^{64}\). Because nine is odd,
 that inverse exists. It can be derived with Newton/Hensel iteration:
 
-\[
+$$
 x_{n+1}=x_n(2-9x_n)\pmod{2^{64}},
-\]
+$$
 
 starting with \(x_0=1\), which is already the inverse modulo two. Each
 iteration doubles the number of correct low-order bits; six iterations give
@@ -207,7 +207,7 @@ The test suite includes:
 The deterministic smoke-test run currently reports:
 
 | Experiment | Observation |
-|---|---:|
+| --- | ---: |
 | 160 random one-bit changes, mean output Hamming distance | 800.73 / 1,600 |
 | Same experiment, observed minimum / maximum | 753 / 864 |
 | 256 random outputs, fraction of set bits | 0.49898 |
